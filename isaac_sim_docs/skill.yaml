@@ -1,0 +1,82 @@
+name: isaac-sim-docs
+version: 1.0.0
+description: Query NVIDIA Isaac Sim 5.1.0 documentation for robotics simulation
+author: AI Assistant
+tags: [isaac-sim, robotics, simulation, nvidia, documentation]
+
+entry:
+  type: python
+  file: query_docs.py
+  function: query_docs
+
+parameters:
+  - name: query
+    type: string
+    required: true
+    description: The search query or file path to look up
+  
+  - name: action
+    type: string
+    required: false
+    default: search
+    description: Action to perform - search, get_content, list_category, or list_categories
+    enum: [search, get_content, list_category, list_categories]
+  
+  - name: max_results
+    type: integer
+    required: false
+    default: 10
+    description: Maximum number of search results to return
+
+examples:
+  - description: Search for ROS 2 navigation tutorials
+    parameters:
+      query: "ros2 navigation"
+      action: search
+  
+  - description: Get full content of a specific file
+    parameters:
+      query: "ros2_tutorials/tutorial_ros2_navigation.md"
+      action: get_content
+  
+  - description: List all files in robot setup category
+    parameters:
+      query: "robot setup"
+      action: list_category
+  
+  - description: Show all available categories
+    parameters:
+      query: ""
+      action: list_categories
+
+files:
+  required:
+    - query_docs.py
+    - build_index.py
+    - isaac-sim-docs-index.json
+  optional:
+    - isaac-sim-5.1.0-docs-md/
+
+dependencies:
+  python:
+    - json
+    - re
+    - os
+    - pathlib
+    - difflib
+    - argparse
+
+documentation:
+  local_path: isaac-sim-5.1.0-docs-md
+  online_url: https://docs.isaacsim.omniverse.nvidia.com/5.1.0/
+
+capabilities:
+  - semantic_search
+  - document_retrieval
+  - category_browsing
+  - content_extraction
+
+performance:
+  indexing: One-time build required
+  search_speed: Fast (pre-indexed)
+  memory_usage: Low (~5MB for index)
